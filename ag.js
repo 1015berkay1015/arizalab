@@ -61,4 +61,14 @@ async function arizaBildir(lab, cihaz, aciklama) {
   await istekGonder("PUT", `${AYAR.DUGUM}/${kimlik}`, kayit);
   return kimlik;
 }
+async function arizalariListele() {
+  return (await istekGonder("GET", AYAR.DUGUM)) || {};
+}
 
+async function durumGuncelle(kimlik, durum) {
+  return istekGonder("PATCH", `${AYAR.DUGUM}/${kimlik}`, { durum });
+}
+
+async function arizaSil(kimlik) {
+  await istekGonder("DELETE", `${AYAR.DUGUM}/${kimlik}`);
+}
